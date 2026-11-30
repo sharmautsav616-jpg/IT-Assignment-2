@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BPT-109 Assignment 2 | Khushi Kumari</title>
+<style>
+:root{--navy:#14213d;--blue:#2563eb;--cyan:#06b6d4;--ink:#202b3c;--muted:#5b677a;--paper:#f4f7fb;--line:#dbe3ef;--green:#15966b;--amber:#d97706;--purple:#7c3aed}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.62 Inter,Segoe UI,Arial,sans-serif}
+.page{max-width:1120px;margin:28px auto;padding:0 22px 45px}
+.hero{background:linear-gradient(125deg,#101d38,#1e3a66 62%,#155e75);color:white;border-radius:22px;padding:32px 36px;position:relative;overflow:hidden;box-shadow:0 15px 35px #14213d22}
+.hero:after{content:"";position:absolute;width:300px;height:300px;border:38px solid #ffffff12;border-radius:50%;right:-70px;top:-125px}
+.kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#a5e8f4;font-weight:800}
+h1{font-size:clamp(28px,5vw,43px);line-height:1.1;margin:10px 0}
+.student{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.student span{background:#ffffff18;border:1px solid #ffffff35;padding:8px 14px;border-radius:999px;font-weight:700}
+.meta{color:#d5e4f5;margin-top:14px;font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+nav a{color:var(--navy);text-decoration:none;background:white;border:1px solid var(--line);padding:7px 11px;border-radius:9px;font-size:12px;font-weight:700}
+section{background:white;border:1px solid var(--line);border-radius:17px;padding:25px 28px;margin:18px 0;box-shadow:0 5px 18px #172b4d08;scroll-margin-top:15px}
+h2{font-size:23px;color:var(--navy);margin:0 0 5px}
+h3{color:#1e3a66;margin:20px 0 8px;font-size:17px}
+.sub{color:var(--muted);margin:0 0 18px}
+.qtag{display:inline-block;background:#eaf2ff;color:#1d4ed8;border-radius:6px;padding:3px 8px;font-size:11px;font-weight:800;letter-spacing:.6px;margin-bottom:9px}
+p{margin:8px 0}ul,ol{padding-left:22px;margin:8px 0}li{margin:5px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:14px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fbfdff}
+.card strong{display:block;color:var(--navy);font-size:15px;margin-bottom:4px}
+.card small{color:var(--muted)}
+.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#e8f8f3;color:#087653;font-size:11px;font-weight:800}
+.diagram{margin:17px 0;padding:15px;border-radius:13px;background:#f5f8fd;border:1px solid #e3eaf5;overflow-x:auto}
+.flow{display:flex;align-items:center;justify-content:center;gap:9px;min-width:590px}
+.node{min-width:105px;text-align:center;padding:12px 10px;border-radius:10px;background:white;border:2px solid #8db4f8;color:#16386c;font-weight:800;font-size:13px}
+.node.cyan{border-color:#67d4e4;color:#07566a}.node.green{border-color:#75d7b3;color:#086044}.arrow{font-size:22px;color:#718096;font-weight:900}
+.note{border-left:4px solid var(--cyan);background:#effbfe;padding:12px 15px;border-radius:0 9px 9px 0;margin:13px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+th{background:#eaf0f8;color:#18345e;text-align:left}
+td,th{border:1px solid var(--line);padding:10px;vertical-align:top}
+tr:nth-child(even) td{background:#fbfcfe}
+.barrow{display:grid;grid-template-columns:115px 1fr 65px;gap:10px;align-items:center;margin:9px 0;font-size:13px}
+.bar{height:12px;background:#e8edf5;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:15px 0}
+.step{background:#f7f9fd;border:1px solid var(--line);border-radius:11px;padding:12px}
+.step b{display:block;color:var(--blue);font-size:12px;text-transform:uppercase}
+.step strong{display:block;margin:4px 0;color:var(--navy)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:650px){.hero{padding:25px 22px}section{padding:20px 17px}.timeline{grid-template-columns:repeat(2,1fr)}table{font-size:12px}td,th{padding:7px}.barrow{grid-template-columns:90px 1fr 50px}}
+@media print{body{background:white}.page{margin:0;max-width:none}.hero,section{box-shadow:none;break-inside:avoid}nav{display:none}section{margin:10px 0}.hero{border-radius:0}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="hero">
+  <div class="kicker">BPT-109 · Computer Fundamentals</div>
+  <h1>Assignment – 2</h1>
+  <div style="font-size:17px;color:#dbeafe">Processor, Memory &amp; Storage Devices</div>
+  <div class="student"><span>Student: Khushi Kumari</span><span>Roll No.: 1826045</span></div>
+  <div class="meta">Submission date stated in assignment: 23 November 2026 · Units 3 &amp; 4</div>
+</header>
+<nav aria-label="Contents">
+<a href="#q1">Q1 CPU &amp; memory</a><a href="#q2">Q2 Instruction cycle</a><a href="#q3">Q3 University storage</a><a href="#q4">Q4 Access methods</a><a href="#q5">Q5 RAM vs ROM</a><a href="#q6">Q6 Archiving</a><a href="#q7">Q7 Performance</a><a href="#q8">Q8 Lab design</a>
+</nav>
+
+<section id="q1">
+<span class="qtag">QUESTION 1 · REMEMBERING</span>
+<h2>Three CPU components and four types of main memory</h2>
+<p>The Central Processing Unit (CPU) executes program instructions. Its three main functional components work together to control operations, perform calculations and hold immediately needed data.</p>
+<div class="diagram">
+<div class="flow">
+ <div class="node">Control Unit<br><small>Directs operations</small></div><div class="arrow">↔</div>
+ <div class="node cyan">ALU<br><small>Calculates &amp; compares</small></div><div class="arrow">↔</div>
+ <div class="node green">Registers<br><small>Fast internal storage</small></div>
+</div>
+</div>
+<div class="cards">
+<div class="card"><strong>1. Control Unit (CU)</strong>Fetches and decodes instructions, then sends control signals to coordinate the CPU and other components.</div>
+<div class="card"><strong>2. Arithmetic Logic Unit (ALU)</strong>Performs arithmetic operations such as addition and subtraction, and logical comparisons such as AND and greater-than.</div>
+<div class="card"><strong>3. Registers</strong>Very small, very fast storage locations inside the CPU that temporarily hold instructions, addresses and data.</div>
+</div>
+<h3>Four types of main memory</h3>
+<table><tr><th>Memory type</th><th>Key characteristic</th><th>Typical purpose</th></tr>
+<tr><td><b>RAM</b></td><td>Volatile; contents are lost when power is switched off.</td><td>Temporarily stores running programs and active data.</td></tr>
+<tr><td><b>ROM</b></td><td>Non-volatile; retains stored instructions without power.</td><td>Stores firmware and start-up instructions.</td></tr>
+<tr><td><b>Cache memory</b></td><td>Small, high-speed memory close to or inside the CPU.</td><td>Keeps frequently used instructions and data ready for quick access.</td></tr>
+<tr><td><b>Registers</b></td><td>Fastest, smallest storage directly within the CPU.</td><td>Holds values currently being processed.</td></tr></table>
+</section>
+
+<section id="q2">
+<span class="qtag">QUESTION 2 · UNDERSTANDING</span>
+<h2>Fetch–decode–execute instruction cycle</h2>
+<p>The CPU repeatedly fetches an instruction from main memory, interprets it and carries it out. The Program Counter (PC) identifies the next instruction address.</p>
+<div class="timeline">
+<div class="step"><b>01 · Fetch</b><strong>Get instruction</strong><small>PC address is copied to MAR. Memory sends the instruction to MDR, then it is copied to IR.</small></div>
+<div class="step"><b>02 · Decode</b><strong>Interpret it</strong><small>The Control Unit examines the instruction in IR and determines the required operation and operands.</small></div>
+<div class="step"><b>03 · Execute</b><strong>Do the work</strong><small>The CU directs the ALU or another unit. Data may be read from registers or memory.</small></div>
+<div class="step"><b>04 · Store</b><strong>Save result</strong><small>The result is placed in a register or written to memory. The cycle continues.</small></div>
+</div>
+<h3>How the registers participate</h3>
+<table><tr><th>Register</th><th>Role in instruction processing</th></tr>
+<tr><td><b>PC – Program Counter</b></td><td>Holds the address of the next instruction; it is updated to the next address or a branch target.</td></tr>
+<tr><td><b>MAR – Memory Address Register</b></td><td>Holds the memory address that the CPU wants to read from or write to.</td></tr>
+<tr><td><b>MDR – Memory Data Register</b></td><td>Temporarily holds the data or instruction being transferred to or from memory.</td></tr>
+<tr><td><b>IR – Instruction Register</b></td><td>Holds the current instruction while the Control Unit decodes and coordinates it.</td></tr>
+<tr><td><b>Accumulator</b></td><td>Stores intermediate arithmetic or logic results produced by the ALU.</td></tr></table>
+<div class="diagram"><div class="flow">
+<div class="node">PC</div><div class="arrow">→</div><div class="node">MAR</div><div class="arrow">→</div><div class="node cyan">Main Memory</div><div class="arrow">→</div><div class="node">MDR → IR</div>
+</div><p style="text-align:center;font-size:12px;color:#5b677a;margin:12px 0 0">Instruction path during fetch; the Control Unit then decodes and directs execution by the ALU.</p></div>
+</section>
+
+<section id="q3">
+<span class="qtag">QUESTION 3 · APPLYING</span>
+<h2>Using magnetic disks and tape in a university computer centre</h2>
+<p>A university can use a hard disk drive (HDD) for active student records and magnetic tape for scheduled backup copies. This separates everyday access from longer-term backup.</p>
+<div class="diagram"><div class="flow">
+<div class="node">Student systems<br><small>Admissions · fees · exams</small></div><div class="arrow">→</div><div class="node cyan">HDD storage<br><small>Live database</small></div><div class="arrow">⇢</div><div class="node green">Tape library<br><small>Periodic backups</small></div>
+</div></div>
+<div class="cards">
+<div class="card"><strong><span class="pill">Live data</span><br>Magnetic disk (HDD)</strong>Store the student database on an HDD or redundant disk array. Its direct access allows staff to retrieve or update an individual student record quickly.</div>
+<div class="card"><strong><span class="pill">Backup data</span><br>Magnetic tape</strong>Run scheduled full and incremental backups to tape. Label and catalogue tapes, keep copies offline or off-site, and test restoration regularly.</div>
+</div>
+<h3>Example operating routine</h3>
+<ol><li>Student information systems read and write current records on the HDD-based database.</li><li>Take incremental backups daily and a full backup on a planned weekly cycle (the schedule can be adjusted to institutional needs).</li><li>Verify backup logs and periodically test restoring sample records to a separate system.</li><li>Keep at least one protected copy away from the computer centre to reduce the impact of fire, theft or ransomware.</li></ol>
+<div class="note"><b>Why use both?</b> HDDs provide convenient, relatively fast random access for live records; tape is economical for large sequential backup jobs and can be stored offline. A backup is useful only if it is verified and can be restored.</div>
+</section>
+
+<section id="q4">
+<span class="qtag">QUESTION 4 · ANALYZING</span>
+<h2>Sequential access vs. direct access storage</h2>
+<p>The key difference is how the device locates requested information.</p>
+<table><tr><th>Basis</th><th>Sequential access – Magnetic tape</th><th>Direct access – Magnetic / optical disk</th></tr>
+<tr><td><b>Retrieval method</b></td><td>Data is read in sequence; the device moves through earlier data to reach a later item.</td><td>The device can move to a selected track/sector or data location without reading all preceding records.</td></tr>
+<tr><td><b>Access time</b></td><td>Relatively slow for an individual item located far along the tape.</td><td>Usually faster for locating individual files or records.</td></tr>
+<tr><td><b>Typical applications</b></td><td>Large backups, archival copies and batch processing.</td><td>Operating systems, databases, applications and frequently used files.</td></tr>
+<tr><td><b>Cost per unit</b></td><td>Generally low cost per GB for large-capacity archival use.</td><td>Often higher than tape for comparable large-scale archival capacity; offers faster access.</td></tr>
+<tr><td><b>Examples</b></td><td>Magnetic tape cartridges.</td><td>Hard disk drives, CDs, DVDs and Blu-ray discs.</td></tr></table>
+<div class="cards">
+<div class="card"><strong>Sequential: “rewind and move”</strong><div style="font-size:27px">⏪ ━━━━━ ▶</div><small>To reach a later record, the tape passes through the sequence.</small></div>
+<div class="card"><strong>Direct: “go to the location”</strong><div style="font-size:27px">◎ ↗ ▣</div><small>The device positions itself near the requested data location.</small></div>
+</div>
+</section>
+
+<section id="q5">
+<span class="qtag">QUESTION 5 · ANALYZING</span>
+<h2>Compare RAM (SRAM and DRAM) with ROM (PROM, EPROM and EEPROM)</h2>
+<table><tr><th>Type</th><th>Volatility</th><th>Speed / cost (general)</th><th>Read / write capability</th><th>Main role</th></tr>
+<tr><td><b>SRAM</b></td><td>Volatile</td><td>Very fast; expensive per bit</td><td>Read and write while powered</td><td>Often used for CPU cache.</td></tr>
+<tr><td><b>DRAM</b></td><td>Volatile</td><td>Slower than SRAM; cheaper and denser</td><td>Read and write; requires periodic refresh</td><td>Common system main memory.</td></tr>
+<tr><td><b>PROM</b></td><td>Non-volatile</td><td>Read speed varies by device; programming is one-time</td><td>Programmed once; then read</td><td>Permanent firmware or fixed data.</td></tr>
+<tr><td><b>EPROM</b></td><td>Non-volatile</td><td>Can be erased using ultraviolet light and reprogrammed</td><td>Read; erase and reprogram using a special process</td><td>Older reusable firmware storage.</td></tr>
+<tr><td><b>EEPROM</b></td><td>Non-volatile</td><td>Writes are generally slower than RAM; electrically rewritable</td><td>Read and electrically erase/rewrite</td><td>Stores changeable firmware/settings.</td></tr></table>
+<h3>Quick comparison infographic</h3>
+<div class="barrow"><b>SRAM speed</b><div class="bar"><i style="width:98%"></i></div><span>Very high</span></div>
+<div class="barrow"><b>DRAM speed</b><div class="bar"><i style="width:72%"></i></div><span>High</span></div>
+<div class="barrow"><b>ROM retention</b><div class="bar"><i style="width:100%"></i></div><span>Non-volatile</span></div>
+<p style="font-size:11px;color:#718096">Conceptual illustration, not measured benchmark values.</p>
+<h3>Role during boot-up and program execution</h3>
+<ul><li><b>At power-on:</b> non-volatile firmware (commonly stored in flash/EEPROM-type memory) provides the initial instructions. Firmware performs hardware checks and starts the boot process.</li><li><b>During execution:</b> the operating system and active programs are loaded into DRAM. The CPU uses registers and cache (commonly SRAM) to access frequently needed values quickly.</li><li><b>Key distinction:</b> RAM is working space and loses its contents without power; ROM-family memory retains firmware or settings without power.</li></ul>
+</section>
+
+<section id="q6">
+<span class="qtag">QUESTION 6 · EVALUATING</span>
+<h2>Best medium for long-term institutional archiving</h2>
+<p>For large volumes of institutional records that are infrequently accessed, a <b>magnetic tape library</b> is generally the most suitable primary archival medium, provided the institution manages media handling, migration and restore testing carefully.</p>
+<table><tr><th>Factor</th><th>Tape library</th><th>HDD array (RAID/NAS)</th><th>Optical discs</th></tr>
+<tr><td><b>Capacity</b></td><td>High capacity per cartridge; libraries scale by adding cartridges.</td><td>High and convenient online capacity; expansion requires disks/enclosures.</td><td>Lower capacity per disc; large collections need many discs.</td></tr>
+<tr><td><b>Cost per GB</b></td><td>Generally low for large archival datasets, though drives/library equipment add cost.</td><td>Usually higher for long-term cold storage because disks and systems remain online.</td><td>Media can be inexpensive, but handling and large numbers of discs add overhead.</td></tr>
+<tr><td><b>Durability</b></td><td>Good when stored in suitable, controlled conditions; requires periodic checks and migration.</td><td>Mechanical disks can fail; RAID improves availability but is not a backup by itself.</td><td>Can be durable if quality media are stored correctly; discs may scratch or degrade.</td></tr>
+<tr><td><b>Retrieval time</b></td><td>Slower; tape must be mounted and searched sequentially.</td><td>Fast, direct online access.</td><td>Moderate; disc must be located and read by a compatible drive.</td></tr>
+<tr><td><b>Best fit</b></td><td>Long-term, infrequently accessed backup and archive.</td><td>Frequently accessed records and rapid restores.</td><td>Small, fixed collections or distribution where disc compatibility is assured.</td></tr></table>
+<div class="note"><b>Recommendation:</b> Use tape as the main long-term archive, with encrypted and verified copies stored in separate secure locations. Keep an online HDD/NAS copy for recent records and faster recovery. RAID protects against some disk failures but does not replace independent backups. Periodically test restores and migrate data to current media before equipment or formats become obsolete.</div>
+</section>
+
+<section id="q7">
+<span class="qtag">QUESTION 7 · EVALUATING</span>
+<h2>Is increasing CPU clock speed alone the best way to improve performance?</h2>
+<p><b>No.</b> Clock speed is important, but it measures cycles per second—not the amount of useful work completed in every cycle. Performance also depends on architecture, memory access, parallelism and the workload.</p>
+<div class="cards">
+<div class="card"><strong>Clock speed</strong>More cycles per second can improve performance when other limits are not dominant. Higher speed can also increase power use and heat.</div>
+<div class="card"><strong>Cache size</strong>A larger or better-designed cache can reduce slow trips to RAM by keeping frequently used data near the CPU.</div>
+<div class="card"><strong>Word length</strong>A wider word size lets the processor handle larger values and address more memory (subject to the system architecture); it does not automatically make every task faster.</div>
+<div class="card"><strong>Number of cores</strong>Multiple cores can run parallel tasks, improving throughput when software is designed to use them.</div>
+<div class="card"><strong>Main memory capacity</strong>Enough RAM prevents excessive paging/swapping to storage. More RAM helps when the workload would otherwise run short of memory.</div>
+</div>
+<h3>Balanced performance picture</h3>
+<div class="diagram">
+<div class="barrow"><b>CPU clock</b><div class="bar"><i style="width:78%"></i></div><span>One factor</span></div>
+<div class="barrow"><b>Cache</b><div class="bar"><i style="width:82%"></i></div><span>Less waiting</span></div>
+<div class="barrow"><b>CPU cores</b><div class="bar"><i style="width:75%"></i></div><span>Parallel work</span></div>
+<div class="barrow"><b>Enough RAM</b><div class="bar"><i style="width:88%"></i></div><span>Less paging</span></div>
+<p style="font-size:11px;color:#718096">Illustrative factors only; the bars do not represent a benchmark or universal weighting.</p>
+</div>
+<p><b>Conclusion:</b> The best upgrade depends on the bottleneck. A CPU-bound single-threaded task may benefit from higher clock speed; a multitasking workload may benefit from more cores and RAM; a workload with frequent memory stalls may benefit from cache improvements. System performance should be assessed as a whole.</p>
+</section>
+
+<section id="q8">
+<span class="qtag">QUESTION 8 · CREATING</span>
+<h2>Balanced computer-lab configuration for 60 students</h2>
+<p>The following is a practical, balanced proposal for a college lab with 60 student computers. It aims to provide responsive everyday performance without spending the entire budget on high-end processors.</p>
+<h3>Suggested specification per student computer</h3>
+<table><tr><th>Component</th><th>Proposed specification</th><th>Reason</th></tr>
+<tr><td><b>CPU</b></td><td>Modern 6-core, 12-thread processor; integrated graphics where suitable.</td><td>Enough cores for browsers, office tools, programming and multitasking; integrated graphics can reduce cost.</td></tr>
+<tr><td><b>Cache</b></td><td>Use the processor's built-in multi-level L1/L2/L3 cache.</td><td>Reduces average memory access time; cache is normally selected as part of the CPU.</td></tr>
+<tr><td><b>Main memory</b></td><td>16 GB DDR4/DDR5 RAM, preferably dual-channel.</td><td>Supports operating system, browsers, IDEs and multiple applications at once.</td></tr>
+<tr><td><b>Primary storage</b></td><td>512 GB SSD (NVMe where budget allows).</td><td>Fast booting and application loading; solid-state storage has no moving parts.</td></tr>
+<tr><td><b>Backup / mass storage</b></td><td>Central NAS or HDD array with scheduled backup to an external/off-site or tape copy.</td><td>Centralizes shared files and protects against workstation or disk failure.</td></tr>
+<tr><td><b>Network</b></td><td>Gigabit Ethernet to managed switches; secure Wi-Fi for approved devices.</td><td>Reliable access to shared resources, updates and central services.</td></tr></table>
+<h3>Lab-level storage and backup plan</h3>
+<div class="diagram"><div class="flow">
+<div class="node">60 student PCs<br><small>16 GB RAM · 512 GB SSD</small></div><div class="arrow">→</div><div class="node cyan">Central NAS<br><small>Shared files · RAID</small></div><div class="arrow">→</div><div class="node green">Backup copy<br><small>External / tape · off-site</small></div>
+</div></div>
+<div class="cards">
+<div class="card"><strong>Daily</strong>Incremental backup of changed lab and administrative data; monitor completion and errors.</div>
+<div class="card"><strong>Weekly</strong>Full backup and a restore test on a sample of files.</div>
+<div class="card"><strong>Protection</strong>Restrict administrator access, use separate backup credentials and keep an offline or off-site copy.</div>
+<div class="card"><strong>Budget control</strong>Choose integrated graphics, standard business-class components and centralized backup instead of expensive local high-capacity drives in every PC.</div>
+</div>
+<div class="note"><b>Justification:</b> A 6-core CPU, 16 GB RAM and SSD provide a balanced student workstation for common academic tasks. Central NAS storage simplifies file sharing and administration, while an independent backup copy provides recovery if the NAS is damaged or compromised. The exact model and capacity should be finalized after checking software requirements, network load, warranty and the college's budget.</div>
+</section>
+
+<section>
+<h2>Submission details</h2>
+<table><tr><th>Assessment component</th><th>Marks</th></tr><tr><td>Handwritten answers to all questions</td><td>15</td></tr><tr><td>GitHub page in which all questions are solved (URL needed)</td><td>10</td></tr><tr><td><b>Total</b></td><td><b>25</b></td></tr></table>
+<p><b>GitHub page URL submission:</b> <a href="https://forms.gle/v6gbcNz1mf3DCBCa7" target="_blank" rel="noopener">Open submission form</a></p>
+<p><b>Last date stated in the assignment:</b> 23-Nov-2026</p>
+</section>
+<footer>BPT-109 Assignment–2 · Prepared for Khushi Kumari · Roll No. 1826045</footer>
+</div>
+</body>
+</html>
